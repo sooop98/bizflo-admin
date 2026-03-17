@@ -1,0 +1,324 @@
+/* =========================================================
+    USER PAGES BASE SCOPE
+    - 공통: user_list + waiting_list
+    - 전역 충돌 방지: 반드시 .page-user 스코프
+========================================================= */
+
+/* 레이아웃/색 */
+.page-user .custom-br-pagebody {
+    padding: 0;
+}
+
+.page-user .custom-gray {
+    background-color: #D9D9D9;
+}
+
+/* 표 공통 */
+.page-user .table td {
+    vertical-align: middle;
+}
+
+.page-user #datatable1 th,
+.page-user #datatable1 td {
+    color: #000;
+    vertical-align: middle;
+}
+
+/* 페이지네이션 */
+.page-user .pagination .page-item.active .page-link {
+    background-color: #0866c6;
+    border-color: #0866c6;
+}
+
+.page-user .pagenum {
+    background-color: #0866c6 !important;
+}
+
+/* 로딩 위치(유저 페이지만) */
+.page-user #loading {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* 모달 범위 제한 */
+.page-user .modalline {
+    border-top: 1px solid #000;
+}
+
+.page-user .modal-dialog {
+    width: 100%;
+}
+
+.page-user .modal-content {
+    width: 120%;
+}
+
+.page-user .custom-close-modal {
+    display: block !important;
+    border-bottom: none !important;
+}
+
+/* ---------------------------------------------------------
+    user_list 전용 (검색/상태/토글/버튼)
+--------------------------------------------------------- */
+/* 검색 */
+.page-user-list .member_top {
+    display: flex;
+}
+
+.page-user-list .searchtop {
+    width: 100%;
+    gap: 10px;
+}
+
+.page-user-list .searchtop select,
+.page-user-list .searchtop input[type="search"],
+.page-user-list .searchtop button {
+    min-height: 40px;
+}
+
+.page-user-list .searchtop input[type="search"] {
+    min-width: 300px;
+}
+
+.page-user-list .searchtop select {
+    width: 920px;
+}
+
+/* 입력 폭(추후 리팩토링 예정) */
+.page-user-list .select2 {
+    width: 500px;
+}
+
+.page-user-list .member_search {
+    width: 500% !important;
+}
+
+.page-user-list .memsearch {
+    margin-left: 10px;
+}
+
+.page-user-list .membsearch {
+    padding-bottom: 0 !important;
+    padding-right: 0 !important;
+}
+
+.page-user-list .memblabel {
+    margin-bottom: 0 !important;
+}
+
+/* 검색 초기화 버튼(임시 위치 고정) */
+.page-user-list .btn-clear-input {
+    position: absolute !important;
+    right: 660px;
+    top: 11%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #888;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    z-index: 10;
+}
+
+/* ===== 상태 배지 – 리네이밍 호환 ===== */
+/* 모양(둘 다 인식: activelabel 또는 c-badge c-badge--status) */
+.page-user-list .activelabel,
+.page-user-list .c-badge.c-badge--status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 36px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 0;
+    margin: 0 auto;
+}
+
+/* 색(둘 다 인식) */
+.page-user-list .btn-primary.active,
+.page-user-list .c-badge--status.is-active {
+    color: #0023DD;
+    background-color: #EBEEFF;
+    border-color: #AAB6F4;
+}
+
+.page-user-list .btn-danger.active,
+.page-user-list .c-badge--status.is-inactive {
+    color: #A82525;
+    background-color: #FFE8E8;
+    border-color: #E2B6B6;
+}
+
+/* ===== 토글 – 리네이밍 호환(.toggle ⇔ .c-toggle) ===== */
+.page-user-list .toggle-wrapper,
+.page-user-list .c-toggle__wrap {
+    display: flex;
+    justify-content: center;
+    transform: scale(0.7);
+    transform-origin: center;
+}
+
+.page-user-list .toggle,
+.page-user-list .c-toggle {
+    cursor: pointer;
+    width: 70px;
+    height: 30px;
+    background: #C2C2C2;
+    border-radius: 30px;
+    position: relative;
+    transition: background .3s ease;
+    overflow: hidden;
+}
+
+.page-user-list .toggle.active,
+.page-user-list .c-toggle.is-active {
+    background: #694DF9 !important;
+    border: 2px solid !important;
+    border-color: #E2DCFF !important;
+}
+
+.page-user-list .toggle.pasive,
+.page-user-list .c-toggle.is-inactive {
+    background: #C2C2C2;
+    border: 2px solid;
+    border-color: #C2C2C2;
+}
+
+.page-user-list .toggle-inner,
+.page-user-list .c-toggle__inner {
+    display: flex;
+    width: 140px;
+    height: 100%;
+    margin-left: -70px;
+    transition: margin-left .3s ease;
+}
+
+.page-user-list .toggle.active .toggle-inner,
+.page-user-list .c-toggle.is-active .c-toggle__inner {
+    margin-left: 0;
+}
+
+.page-user-list .toggle-on,
+.page-user-list .toggle-off,
+.page-user-list .c-toggle__on,
+.page-user-list .c-toggle__off {
+    width: 70px;
+    line-height: 30px;
+    text-align: center;
+    color: #fff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.page-user-list .toggle-blob,
+.page-user-list .c-toggle__blob {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    top: -1px;
+    left: 0;
+    border-radius: 50%;
+    background: #fff;
+    transition: left .3s ease;
+}
+
+.page-user-list .toggle.active .toggle-blob,
+.page-user-list .c-toggle.is-active .c-toggle__blob {
+    left: 28px;
+}
+
+/* 상세/수정 버튼 */
+.page-user-list .action-btn,
+.page-user-list .c-btn--action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40%;
+    height: 36px;
+    min-width: 100px;
+    font-size: 14px;
+    padding: 6px 12px;
+    margin: 0 auto;
+}
+
+/* (선택) 정렬: 토글 열만 제외하고 가운데 */
+.page-user-list .table td:not(.toggle-col),
+.page-user-list .table th:not(.toggle-col) {
+    text-align: center;
+}
+
+/* ---------------------------------------------------------
+    waiting_list 전용 (승인/거절)
+--------------------------------------------------------- */
+.page-user :where(.t-center) th,
+.page-user :where(.t-center) td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.page-waiting-list .agreebtn {
+    margin-bottom: 2px;
+}
+
+.page-waiting-list #datatable1 .approve-btn,
+.page-waiting-list #datatable1 .reject-btn {
+    padding: 5px 15px;
+    font-size: 14px;
+    border-radius: 5px;
+    width: 60px;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.page-waiting-list #datatable1 .approve-btn {
+    margin-right: 15px;
+    background-color: #226BEF;
+}
+
+.page-waiting-list #datatable1 .reject-btn {
+    background-color: #FF0000;
+}
+
+/* ---------------------------------------------------------
+    기타(필드)
+--------------------------------------------------------- */
+.page-user .usermodal {
+    width: 100%;
+}
+
+.page-user .usertype {
+    margin-left: 10px;
+}
+
+.page-user .businumber {
+    width: 50%;
+}
+
+.page-user .busifile {
+    margin-left: 20px;
+    padding: .5rem .5rem;
+}
+
+.page-user .activebad {
+    display: block;
+    width: 10%;
+    padding: 1.05em .1em;
+    border-radius: 20px;
+    font-size: 100%;
+}
+
+/* 작은 스크린 패딩 조정 */
+@media (min-width:576px) {
+    .page-user .br-pagebody {
+        padding: 0 0px;
+    }
+}
